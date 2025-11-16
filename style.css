@@ -1,0 +1,87 @@
+ :root {
+     --grid-size: 20;
+     --cell-size: 30px;
+ }
+
+ body {
+     font-family: 'Noto Sans Bengali', 'Inter', sans-serif;
+     background-color: #f7f9fb;
+ }
+
+ 
+ .grid-container {
+     display: grid;
+     grid-template-columns: repeat(var(--grid-size), var(--cell-size));
+     grid-template-rows: repeat(var(--grid-size), var(--cell-size));
+     border: 2px solid #334155;
+     box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+ }
+
+ .cell {
+     width: var(--cell-size);
+     height: var(--cell-size);
+     border: 1px solid #e2e8f0;
+     display: flex;
+     align-items: center;
+     justify-content: center;
+     font-size: 14px;
+     font-weight: 600;
+     cursor: pointer;
+     transition: background-color 0.2s;
+     position: relative;
+     
+ }
+
+ /* cell color*/
+ .cell-0 {
+     background-color: #ffffff;
+ }
+
+ /* safe*/
+ .cell-1 {
+     background-color: #334155;
+     cursor: not-allowed;
+     color: white;
+ }
+
+ /* wall */
+ .cell-2 {
+     background-color: #3b82f6;
+     color: white;
+     border: 2px solid #2563eb;
+     z-index: 10;
+ }
+
+ /* person */
+ .cell-3 {
+     background-color: #10b981;
+     color: white;
+     border: 2px solid #059669;
+     z-index: 10;
+ }
+
+ /* exit */
+ .cell-4 {
+     background-color: #ef4444;
+     color: white;
+     animation: fire-flicker 0.5s infinite alternate;
+     z-index: 10;
+ }
+
+ /* fire */
+ .cell-path {
+     background-color: #fcd34d;
+     animation: path-glow 0.8s ease-out;
+ }
+
+ /* path */
+
+ @keyframes fire-flicker {
+     from {
+         opacity: 0.9;
+     }
+
+     to {
+         opacity: 1;
+     }
+ }
